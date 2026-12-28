@@ -1,0 +1,26 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.32.0
+      - run: flutter create --platforms=android --project-name ramz .
+      - name: Download BIP39 word list
+        run: |
+          mkdir -p assets
+          curl -fsSL https://raw.githubusercontent.com/bitcoin/bips/master/bip-0039/english.txt -o assets/english.txt
+          test "$(wc -l < assets/english.txt)" -eq 2048
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ramz-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
