@@ -1,0 +1,15 @@
+name: ramz
+description: Encrypt text into random-looking words.
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  cryptography: ^2.7.0
+  flutter_secure_storage: ^9.2.4
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/english.txt
